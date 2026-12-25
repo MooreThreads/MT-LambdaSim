@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lambda-engine"
+version = "1.0.0"
+description = "MT LambdaSim desktop editor foundation."
+authors = [
+  { name = "Moore Threads" },
+]
+license = "Apache-2.0"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "PySide6==6.11.2",
+  "mt-lambdasim",
+]
+
+[project.urls]
+Homepage = "https://github.com/MooreThreads/MT-LambdaSim"
+Repository = "https://github.com/MooreThreads/MT-LambdaSim"
+Issues = "https://github.com/MooreThreads/MT-LambdaSim/issues"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["lambda_engine*"]
+
+[tool.setuptools.package-data]
+lambda_engine = [
+  "engine_asset/ogl/shader/*.glsl",
+  "engine_asset/ogl/shader/custom/*.glsl",
+]
+
+[tool.uv.sources]
+mt-lambdasim = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

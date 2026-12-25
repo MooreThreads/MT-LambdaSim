@@ -1,0 +1,13 @@
+#usda 1.0
+(
+    defaultPrim = "Receiver"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+# Separate body namespace for the same glass in a single MuJoCo model.
+def Xform "Receiver" (
+    prepend references = @beer_glass.usda@</Vessel>
+)
+{
+}

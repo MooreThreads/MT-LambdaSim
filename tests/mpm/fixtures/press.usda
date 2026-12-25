@@ -1,0 +1,55 @@
+#usda 1.0
+(
+    defaultPrim = "Press"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Press"
+{
+    # Closed, outward-wound triangle mesh attached directly to the world.
+    def Mesh "Base" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        uniform token subdivisionScheme = "none"
+        point3f[] points = [(-0.024,-0.024,-0.006), (0.024,-0.024,-0.006), (0.024,0.024,-0.006), (-0.024,0.024,-0.006), (-0.024,-0.024,0), (0.024,-0.024,0), (0.024,0.024,0), (-0.024,0.024,0)]
+        int[] faceVertexCounts = [3,3,3,3,3,3,3,3,3,3,3,3]
+        int[] faceVertexIndices = [0,2,1, 0,3,2, 4,5,6, 4,6,7, 0,1,5, 0,5,4, 1,2,6, 1,6,5, 2,3,7, 2,7,6, 3,0,4, 3,4,7]
+    }
+
+    def Xform "Platen" (prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"])
+    {
+        bool physics:rigidBodyEnabled = true
+        float physics:mass = 0.02
+        point3f physics:centerOfMass = (0.008,0,0)
+        float3 physics:diagonalInertia = (0.0000018,0.0000018,0.0000034)
+        double3 xformOp:translate = (-0.012,0,0.011)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Mesh "Contact" (prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"])
+        {
+            uniform token physics:approximation = "convexHull"
+            uniform token subdivisionScheme = "none"
+            double3 xformOp:translate = (0.012,0,0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+            point3f[] points = [(-0.016,-0.016,-0.003), (0.016,-0.016,-0.003), (0.016,0.016,-0.003), (-0.016,0.016,-0.003), (-0.016,-0.016,0.003), (0.016,-0.016,0.003), (0.016,0.016,0.003), (-0.016,0.016,0.003)]
+            int[] faceVertexCounts = [3,3,3,3,3,3,3,3,3,3,3,3]
+            int[] faceVertexIndices = [0,2,1, 0,3,2, 4,5,6, 4,6,7, 0,1,5, 0,5,4, 1,2,6, 1,6,5, 2,3,7, 2,7,6, 3,0,4, 3,4,7]
+        }
+    }
+
+    # Particle source only; no rigid body or collision API.
+    def Points "Block"
+    {
+        point3f[] points = [
+            (-0.002,-0.002,0.001), (0,-0.002,0.001), (0.002,-0.002,0.001),
+            (-0.002,0,0.001), (0,0,0.001), (0.002,0,0.001),
+            (-0.002,0.002,0.001), (0,0.002,0.001), (0.002,0.002,0.001),
+            (-0.002,-0.002,0.003), (0,-0.002,0.003), (0.002,-0.002,0.003),
+            (-0.002,0,0.003), (0,0,0.003), (0.002,0,0.003),
+            (-0.002,0.002,0.003), (0,0.002,0.003), (0.002,0.002,0.003),
+            (-0.002,-0.002,0.005), (0,-0.002,0.005), (0.002,-0.002,0.005),
+            (-0.002,0,0.005), (0,0,0.005), (0.002,0,0.005),
+            (-0.002,0.002,0.005), (0,0.002,0.005), (0.002,0.002,0.005)
+        ]
+    }
+}

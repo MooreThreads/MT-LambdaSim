@@ -1,0 +1,119 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mt-lambdasim"
+version = "1.0.0"
+description = "GPU-accelerated multiphysics simulation and rendering framework built on Moore Threads ektro LANG."
+authors = [
+  { name = "Moore Threads" },
+]
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "Apache-2.0"
+license-files = ["LICENSE.txt", "THIRD_PARTY_NOTICE.md"]
+requires-python = ">=3.10,<3.13"
+keywords = [
+  "physics",
+  "simulation",
+  "robotics",
+  "rendering",
+  "usd",
+  "mujoco",
+  "ipc",
+  "xpbd",
+  "mpm",
+  "sph",
+  "ektro",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+  "ektro-lang[usd,urdf]==1.0.0",
+  "mt-alphacore-ektro==1.0.0 ; sys_platform != 'win32'",
+  "mujoco==3.10.0",
+  "mujoco-ektro==3.10.0",
+  "mt-lambdarender-ektro==1.0.0",
+  "imageio",
+  "imageio-ffmpeg",
+  "numpy==1.26.4",
+  "OpenEXR>=3.3,<4",
+  "pillow",
+  "scipy>=1.15.3",
+  "usd-core>=26.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/MooreThreads/MT-LambdaSim"
+Repository = "https://github.com/MooreThreads/MT-LambdaSim"
+Issues = "https://github.com/MooreThreads/MT-LambdaSim/issues"
+
+[project.optional-dependencies]
+gui = [
+  "lambda-engine==1.0.0",
+]
+gs = [
+  "plyfile>=1.1",
+  "setuptools>=68.0",
+  "wheel",
+  "ninja",
+  "litegs-fused @ git+https://github.com/MooreThreads/LiteGS.git@cdf0ec28e0f1e2a66bf7791bc35c890dceee6e2b#subdirectory=litegs/submodules/gaussian_raster",
+]
+dev = [
+  "pytest>=8.4.2",
+]
+
+[tool.uv.workspace]
+members = ["lambda_engine"]
+
+[[tool.uv.index]]
+name = "mthreads"
+url = "https://dl.mthreads.com/repo/api/pypi/pypi/simple"
+explicit = true
+
+[tool.uv.sources]
+lambda-engine = { workspace = true }
+ektro-lang = { index = "mthreads" }
+mt-alphacore-ektro = { index = "mthreads" }
+mujoco-ektro = { index = "mthreads" }
+mt-lambdarender-ektro = { index = "mthreads" }
+
+[tool.uv.pip]
+# Build against the MUSA-enabled torch/torch_musa already installed in this environment.
+no-build-isolation-package = ["litegs-fused"]
+
+# uv lock/sync resolves gs metadata even for --extra gui. The pinned LiteGS
+# setup.py imports torch/torch_musa before declaring metadata; do not build it
+# just to resolve GUI dependencies. Its omitted version defaults to 0.0.0 and
+# it declares no install_requires; actual gs builds still require MUSA Torch.
+# Recheck this metadata when changing the LiteGS commit above.
+[[tool.uv.dependency-metadata]]
+name = "litegs-fused"
+version = "0.0.0"
+requires-dist = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["lambdasim*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+  "integration: exercises multiple LambdaSim components or external runtimes",
+  "musa: requires a MUSA device and backend",
+  "render: produces images through the renderer",
+  "slow: intentionally long-running coverage",
+]
+
+[tool.ruff]
+line-length = 120

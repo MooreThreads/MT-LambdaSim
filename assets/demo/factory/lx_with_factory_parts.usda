@@ -1,0 +1,513 @@
+#usda 1.0
+(
+    defaultPrim = "root"
+    metersPerUnit = 1
+    subLayers = [
+        @lx_with_gripper_slots.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "root"
+{
+    over "obj"
+    {
+        over "box" (
+            customData = {
+                int packingSeed = 7
+                int payloadDensity = 3120
+                double payloadMass = 2.5496566593647003
+            }
+        )
+        {
+            def Scope "Cargo"
+            {
+                def Xform "ref3_6_smooth_stepped_bushing_01" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_6_smooth_stepped_bushing.usd@</SmoothSteppedBushing>
+                )
+                {
+                    point3f physics:centerOfMass = (2.1336372e-19, -2.8411064e-19, 0.009484175)
+                    float3 physics:diagonalInertia = (0.000022414994, 0.000014960427, 0.000014960427)
+                    float physics:mass = 0.07181878
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.5641986363433806, 0.38488356488786185, 0.6614551985102858, 0.30987345899769797)
+                    double3 xformOp:translate = (0.1055781400698224, -0.0927882715693901, 0.02907940615106501)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_2_low_threaded_adapter_02" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_2_low_threaded_adapter.usd@</LowThreadedAdapter>
+                )
+                {
+                    point3f physics:centerOfMass = (-5.4777126e-7, 4.8773718e-11, 0.010924177)
+                    float3 physics:diagonalInertia = (0.000048573034, 0.000028262495, 0.000028262488)
+                    float physics:mass = 0.07991413
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (-0.0007581919034068152, -0.03970082478249395, 0.999210700476797, -0.0011161134785870174)
+                    double3 xformOp:translate = (0.011274924801185403, 0.11615080993888459, 0.02667205070350063)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_5_small_threaded_reducer_01" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_5_small_threaded_reducer.usd@</SmallThreadedReducer>
+                )
+                {
+                    point3f physics:centerOfMass = (-6.836953e-7, -5.3585916e-12, 0.009960458)
+                    float3 physics:diagonalInertia = (0.000020399722, 0.000013805952, 0.000013805952)
+                    float physics:mass = 0.0649416
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.8128543551573287, -0.00017849858922594305, 0.0012086554734854547, 0.5824657110868953)
+                    double3 xformOp:translate = (0.09571611378074207, 0.15500799012883074, 0.003197699599626976)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_6_smooth_stepped_bushing_02" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_6_smooth_stepped_bushing.usd@</SmoothSteppedBushing>
+                )
+                {
+                    point3f physics:centerOfMass = (2.1336372e-19, -2.8411064e-19, 0.009484175)
+                    float3 physics:diagonalInertia = (0.000022414994, 0.000014960427, 0.000014960427)
+                    float physics:mass = 0.07181878
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.017238060866256254, 0.7720466676644303, -0.6353314292439821, 0.0008759113075186009)
+                    double3 xformOp:translate = (0.019472286518824176, 0.07431159601607687, 0.05408506646989211)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_4_notched_threaded_collar_01" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_4_notched_threaded_collar.usd@</NotchedThreadedCollar>
+                )
+                {
+                    point3f physics:centerOfMass = (-4.1782144e-7, -9.524371e-12, 0.009715827)
+                    float3 physics:diagonalInertia = (0.0000444561, 0.00002569144, 0.000025692472)
+                    float physics:mass = 0.08108576
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (-0.002780495571676731, 0.48387336346284415, 0.8751284180257622, -0.003014786767988054)
+                    double3 xformOp:translate = (0.05832543452363961, 0.023813059017540363, 0.0473767665359098)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_4_notched_threaded_collar_02" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_4_notched_threaded_collar.usd@</NotchedThreadedCollar>
+                )
+                {
+                    point3f physics:centerOfMass = (-4.1782144e-7, -9.524371e-12, 0.009715827)
+                    float3 physics:diagonalInertia = (0.0000444561, 0.00002569144, 0.000025692472)
+                    float physics:mass = 0.08108576
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.16260290937374716, 0.0020983317747724473, 0.002430093125972185, 0.9866863663365151)
+                    double3 xformOp:translate = (0.05245243117364252, 0.021210614892876272, 0.0033501233487972324)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_2_low_threaded_adapter_01" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_2_low_threaded_adapter.usd@</LowThreadedAdapter>
+                )
+                {
+                    point3f physics:centerOfMass = (-5.4777126e-7, 4.8773718e-11, 0.010924177)
+                    float3 physics:diagonalInertia = (0.000048573034, 0.000028262495, 0.000028262488)
+                    float physics:mass = 0.07991413
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (-0.18144674356351254, 0.021153521816764338, 0.7451712000692454, 0.6413653329829316)
+                    double3 xformOp:translate = (-0.006572048857526686, -0.0025154063690625266, 0.0326867636909843)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_1_tall_threaded_sleeve_01" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_1_tall_threaded_sleeve.usd@</TallThreadedSleeve>
+                )
+                {
+                    point3f physics:centerOfMass = (6.191478e-7, 2.9841686e-7, 0.01686289)
+                    float3 physics:diagonalInertia = (0.00006150168, 0.000045174493, 0.00004517449)
+                    float physics:mass = 0.12718251
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.5491792698285696, 0.7227855986148147, 0.10835473724090201, -0.4052682555333421)
+                    double3 xformOp:translate = (0.10663057715174458, -0.12216981115229464, 0.03146507825023397)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_1_tall_threaded_sleeve_02" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_1_tall_threaded_sleeve.usd@</TallThreadedSleeve>
+                )
+                {
+                    point3f physics:centerOfMass = (6.191478e-7, 2.9841686e-7, 0.01686289)
+                    float3 physics:diagonalInertia = (0.00006150168, 0.000045174493, 0.00004517449)
+                    float physics:mass = 0.12718251
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (-0.0023600456316630017, 0.2607929967571362, 0.9653189125171346, 0.011867609859815059)
+                    double3 xformOp:translate = (0.105287813498494, -0.03468703402085504, 0.06176451182927669)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_1_tall_threaded_sleeve_03" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_1_tall_threaded_sleeve.usd@</TallThreadedSleeve>
+                )
+                {
+                    point3f physics:centerOfMass = (6.191478e-7, 2.9841686e-7, 0.01686289)
+                    float3 physics:diagonalInertia = (0.00006150168, 0.000045174493, 0.00004517449)
+                    float physics:mass = 0.12718251
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.0003443625062942664, 0.2779335832477437, 0.9606001936192247, -0.00026969657061236437)
+                    double3 xformOp:translate = (-0.034759100420724255, -0.051957607315025064, 0.038252733189664614)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_5_small_threaded_reducer_02" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_5_small_threaded_reducer.usd@</SmallThreadedReducer>
+                )
+                {
+                    point3f physics:centerOfMass = (-6.836953e-7, -5.3585916e-12, 0.009960458)
+                    float3 physics:diagonalInertia = (0.000020399722, 0.000013805952, 0.000013805952)
+                    float physics:mass = 0.0649416
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.8135481413115324, 0.0002700914341100457, 0.0007422736422806283, 0.5814970316768665)
+                    double3 xformOp:translate = (0.058085826455064576, -0.05995174343609473, 0.00322098790660955)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_6_smooth_stepped_bushing_03" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_6_smooth_stepped_bushing.usd@</SmoothSteppedBushing>
+                )
+                {
+                    point3f physics:centerOfMass = (2.1336372e-19, -2.8411064e-19, 0.009484175)
+                    float3 physics:diagonalInertia = (0.000022414994, 0.000014960427, 0.000014960427)
+                    float physics:mass = 0.07181878
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (-0.004852585456538748, 0.7778591890142259, 0.6283911169381894, 0.006011541706764481)
+                    double3 xformOp:translate = (-0.07002929586390345, -0.010505381906304605, 0.028726126993298684)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_2_low_threaded_adapter_03" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_2_low_threaded_adapter.usd@</LowThreadedAdapter>
+                )
+                {
+                    point3f physics:centerOfMass = (-5.4777126e-7, 4.8773718e-11, 0.010924177)
+                    float3 physics:diagonalInertia = (0.000048573034, 0.000028262495, 0.000028262488)
+                    float physics:mass = 0.07991413
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.05934408292834834, -0.1072335905967793, -0.7511448477262851, 0.6486606621365072)
+                    double3 xformOp:translate = (-0.046710808497739786, 0.05106123206044603, 0.03351093167362835)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_4_notched_threaded_collar_03" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_4_notched_threaded_collar.usd@</NotchedThreadedCollar>
+                )
+                {
+                    point3f physics:centerOfMass = (-4.1782144e-7, -9.524371e-12, 0.009715827)
+                    float3 physics:diagonalInertia = (0.0000444561, 0.00002569144, 0.000025692472)
+                    float physics:mass = 0.08108576
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.4997725677909103, 0.5470024435818899, 0.6591414681201611, -0.12863993238306365)
+                    double3 xformOp:translate = (0.0388436749252441, -0.14913266029319833, 0.03606159474652413)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_5_small_threaded_reducer_03" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_5_small_threaded_reducer.usd@</SmallThreadedReducer>
+                )
+                {
+                    point3f physics:centerOfMass = (-6.836953e-7, -5.3585916e-12, 0.009960458)
+                    float3 physics:diagonalInertia = (0.000020399722, 0.000013805952, 0.000013805952)
+                    float physics:mass = 0.0649416
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.5334325125942344, -0.044006460594132116, -0.8085878339694557, -0.24433358485882062)
+                    double3 xformOp:translate = (-0.09671026853630038, -0.06188770533006278, 0.027970522870577108)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_6_smooth_stepped_bushing_04" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_6_smooth_stepped_bushing.usd@</SmoothSteppedBushing>
+                )
+                {
+                    point3f physics:centerOfMass = (2.1336372e-19, -2.8411064e-19, 0.009484175)
+                    float3 physics:diagonalInertia = (0.000022414994, 0.000014960427, 0.000014960427)
+                    float physics:mass = 0.07181878
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.0030830546811914617, 0.9575632229415545, 0.2881952120234172, -0.002586234790644141)
+                    double3 xformOp:translate = (0.006899282127142395, 0.06036128938747513, 0.02887522571803156)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_2_low_threaded_adapter_05" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_2_low_threaded_adapter.usd@</LowThreadedAdapter>
+                )
+                {
+                    point3f physics:centerOfMass = (-5.4777126e-7, 4.8773718e-11, 0.010924177)
+                    float3 physics:diagonalInertia = (0.000048573034, 0.000028262495, 0.000028262488)
+                    float physics:mass = 0.07991413
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.22951167561231828, 0.7230867176732008, -0.2325833152498449, 0.6085844156315657)
+                    double3 xformOp:translate = (0.00755637763037078, -0.12188644326846458, 0.033541120469814244)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_5_small_threaded_reducer_04" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_5_small_threaded_reducer.usd@</SmallThreadedReducer>
+                )
+                {
+                    point3f physics:centerOfMass = (-6.836953e-7, -5.3585916e-12, 0.009960458)
+                    float3 physics:diagonalInertia = (0.000020399722, 0.000013805952, 0.000013805952)
+                    float physics:mass = 0.0649416
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.6221959227852292, 0.0011982744414661486, 0.00023842760725985952, -0.7828606140048667)
+                    double3 xformOp:translate = (0.021482752997799275, -0.024977628171375908, 0.003197699436258198)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_6_smooth_stepped_bushing_05" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_6_smooth_stepped_bushing.usd@</SmoothSteppedBushing>
+                )
+                {
+                    point3f physics:centerOfMass = (2.1336372e-19, -2.8411064e-19, 0.009484175)
+                    float3 physics:diagonalInertia = (0.000022414994, 0.000014960427, 0.000014960427)
+                    float physics:mass = 0.07181878
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.20030255079784587, 0.2218766544918016, 0.80280936071579, 0.5158941448422404)
+                    double3 xformOp:translate = (0.01102585824199237, -0.07876844282480545, 0.028810315918649004)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_4_notched_threaded_collar_04" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_4_notched_threaded_collar.usd@</NotchedThreadedCollar>
+                )
+                {
+                    point3f physics:centerOfMass = (-4.1782144e-7, -9.524371e-12, 0.009715827)
+                    float3 physics:diagonalInertia = (0.0000444561, 0.00002569144, 0.000025692472)
+                    float physics:mass = 0.08108576
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.016012407816918768, -0.9355463717081117, -0.3507692414181668, -0.038177591000702116)
+                    double3 xformOp:translate = (-0.10347678368003703, 0.08741903173465027, 0.027102598234201955)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_4_notched_threaded_collar_05" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_4_notched_threaded_collar.usd@</NotchedThreadedCollar>
+                )
+                {
+                    point3f physics:centerOfMass = (-4.1782144e-7, -9.524371e-12, 0.009715827)
+                    float3 physics:diagonalInertia = (0.0000444561, 0.00002569144, 0.000025692472)
+                    float physics:mass = 0.08108576
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (-0.0015620497151591487, 0.6183683286985134, 0.7858831084417573, 0.002431034597621447)
+                    double3 xformOp:translate = (-0.057646190394881676, 0.12364180624533305, 0.025301104316097348)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_2_low_threaded_adapter_04" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_2_low_threaded_adapter.usd@</LowThreadedAdapter>
+                )
+                {
+                    point3f physics:centerOfMass = (-5.4777126e-7, 4.8773718e-11, 0.010924177)
+                    float3 physics:diagonalInertia = (0.000048573034, 0.000028262495, 0.000028262488)
+                    float physics:mass = 0.07991413
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (-0.0011479566956778227, 0.8485593982888233, -0.5290988135809858, -0.00027429606169666556)
+                    double3 xformOp:translate = (0.10064587352778845, -0.017750596067601564, 0.02673721883626843)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_1_tall_threaded_sleeve_04" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_1_tall_threaded_sleeve.usd@</TallThreadedSleeve>
+                )
+                {
+                    point3f physics:centerOfMass = (6.191478e-7, 2.9841686e-7, 0.01686289)
+                    float3 physics:diagonalInertia = (0.00006150168, 0.000045174493, 0.00004517449)
+                    float physics:mass = 0.12718251
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (-0.2870896246263409, 0.7076021348525208, -0.1568123675395278, -0.6263295039918767)
+                    double3 xformOp:translate = (0.0014528153574497671, -0.11982569190578449, 0.031181273383388122)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_1_tall_threaded_sleeve_05" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_1_tall_threaded_sleeve.usd@</TallThreadedSleeve>
+                )
+                {
+                    point3f physics:centerOfMass = (6.191478e-7, 2.9841686e-7, 0.01686289)
+                    float3 physics:diagonalInertia = (0.00006150168, 0.000045174493, 0.00004517449)
+                    float physics:mass = 0.12718251
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (-0.04864016101042212, 0.5108357954233269, 0.5192829782127537, 0.6833930884853818)
+                    double3 xformOp:translate = (0.0342784030183787, 0.13936453764633835, 0.031341221323467935)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_1_tall_threaded_sleeve_06" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_1_tall_threaded_sleeve.usd@</TallThreadedSleeve>
+                )
+                {
+                    point3f physics:centerOfMass = (6.191478e-7, 2.9841686e-7, 0.01686289)
+                    float3 physics:diagonalInertia = (0.00006150168, 0.000045174493, 0.00004517449)
+                    float physics:mass = 0.12718251
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (-0.0002925615725847012, 0.9364676712819991, -0.3507536394425203, -0.0003153874138691768)
+                    double3 xformOp:translate = (-0.07122125319734937, -0.09526512590122162, 0.03824625582461417)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_5_small_threaded_reducer_05" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_5_small_threaded_reducer.usd@</SmallThreadedReducer>
+                )
+                {
+                    point3f physics:centerOfMass = (-6.836953e-7, -5.3585916e-12, 0.009960458)
+                    float3 physics:diagonalInertia = (0.000020399722, 0.000013805952, 0.000013805952)
+                    float physics:mass = 0.0649416
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.007027013224856693, -0.1520207303200762, 0.8041290792290573, 0.5746448838859657)
+                    double3 xformOp:translate = (0.10697391843944674, 0.0679962805936114, 0.028328100048603626)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_6_smooth_stepped_bushing_06" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_6_smooth_stepped_bushing.usd@</SmoothSteppedBushing>
+                )
+                {
+                    point3f physics:centerOfMass = (2.1336372e-19, -2.8411064e-19, 0.009484175)
+                    float3 physics:diagonalInertia = (0.000022414994, 0.000014960427, 0.000014960427)
+                    float physics:mass = 0.07181878
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.48753136037674866, -0.74984072207332, 0.3396710574971753, 0.29099078485153224)
+                    double3 xformOp:translate = (-0.06615653597136736, -0.17298013907042012, 0.028205427993425267)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_2_low_threaded_adapter_06" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_2_low_threaded_adapter.usd@</LowThreadedAdapter>
+                )
+                {
+                    point3f physics:centerOfMass = (-5.4777126e-7, 4.8773718e-11, 0.010924177)
+                    float3 physics:diagonalInertia = (0.000048573034, 0.000028262495, 0.000028262488)
+                    float physics:mass = 0.07991413
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (-0.1306712680875319, 0.5941136130964861, 0.4741762900040958, 0.6364832129976297)
+                    double3 xformOp:translate = (-0.03957951242330972, -0.15255546947287452, 0.033550985757883664)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_4_notched_threaded_collar_06" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_4_notched_threaded_collar.usd@</NotchedThreadedCollar>
+                )
+                {
+                    point3f physics:centerOfMass = (-4.1782144e-7, -9.524371e-12, 0.009715827)
+                    float3 physics:diagonalInertia = (0.0000444561, 0.00002569144, 0.000025692472)
+                    float physics:mass = 0.08108576
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.2908072067577754, -0.42137384746103795, -0.8142509805501689, -0.2736249072118816)
+                    double3 xformOp:translate = (0.06846447327279259, -0.09024145598048736, 0.037204469674954124)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+
+                def Xform "ref3_5_small_threaded_reducer_06" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    prepend references = @ref3_5_small_threaded_reducer.usd@</SmallThreadedReducer>
+                )
+                {
+                    point3f physics:centerOfMass = (-6.836953e-7, -5.3585916e-12, 0.009960458)
+                    float3 physics:diagonalInertia = (0.000020399722, 0.000013805952, 0.000013805952)
+                    float physics:mass = 0.0649416
+                    quatf physics:principalAxes = (0.5, 0.5, -0.5, 0.5)
+                    bool physics:rigidBodyEnabled = 1
+                    uniform bool physics:startsAsleep = 0
+                    quatd xformOp:orient = (0.0013416579709615273, 0.6122366922806437, 0.7906730660340269, 0.0007315924396832503)
+                    double3 xformOp:translate = (-0.11587478391703078, 0.01348913872960986, 0.02925730933612955)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+                }
+            }
+
+            over "Box"
+            {
+                uniform bool physics:startsAsleep = 0
+            }
+        }
+    }
+}
+

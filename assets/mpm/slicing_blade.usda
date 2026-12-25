@@ -1,0 +1,67 @@
+#usda 1.0
+(
+    defaultPrim = "Blade"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Blade" (
+    doc = "Thin slicing blade with an upper grasp spine collider, in metres."
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    point3f physics:centerOfMass = (0, 0, 0)
+    float3 physics:diagonalInertia = (0.00002624384, 0.0000056043904, 0.00002064823)
+    float physics:mass = 0.05
+
+    def Material "Steel"
+    {
+        token outputs:surface.connect = </Blade/Steel/Finish.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.82, 0.85, 0.90)
+            float inputs:metallic = 0.6
+            float inputs:roughness = 0.25
+            token outputs:surface
+        }
+    }
+
+    def Mesh "visual" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        custom string ektro:role = "visual"
+        float3[] extent = [(-0.0007, -0.048, -0.025), (0.0007, 0.048, 0.025)]
+        int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+        int[] faceVertexIndices = [
+            0, 2, 1, 0, 3, 2,
+            4, 5, 6, 4, 6, 7,
+            0, 1, 5, 0, 5, 4,
+            1, 2, 6, 1, 6, 5,
+            2, 3, 7, 2, 7, 6,
+            3, 0, 4, 3, 4, 7
+        ]
+        rel material:binding = </Blade/Steel>
+        point3f[] points = [
+            (-0.0007, -0.048, -0.025), (0.0007, -0.048, -0.025),
+            (0.0007, 0.048, -0.025), (-0.0007, 0.048, -0.025),
+            (-0.0007, -0.048, 0.025), (0.0007, -0.048, 0.025),
+            (0.0007, 0.048, 0.025), (-0.0007, 0.048, 0.025)
+        ]
+        uniform token subdivisionScheme = "none"
+    }
+
+    def Cube "spine" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        custom string ektro:role = "rigid_collision"
+        uniform token purpose = "guide"
+        double size = 2
+        double3 xformOp:translate = (0, 0, 0.008)
+        float3 xformOp:scale = (0.0032, 0.048, 0.017)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+}

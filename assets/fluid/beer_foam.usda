@@ -1,0 +1,35 @@
+#usda 1.0
+(
+    defaultPrim = "BeerFoam"
+)
+
+def Material "BeerFoam"
+{
+    # Procedural volumetric foam consumed by path_tracer_musa (zyw/ektro_foam).
+    # The values follow the validated "reference" beer look; the fluid config
+    # may override them through surface.foam_volume.
+    custom float pathTracer:foam:extinction = 155
+    custom float pathTracer:foam:scale = 58.125
+    custom color3f pathTracer:foam:albedo = (1, 0.97144258, 0.97144258)
+    custom float pathTracer:foam:reflection = 0.1
+    custom float pathTracer:foam:bump = 0.02
+    custom float pathTracer:foam:phase = 0
+    custom float4[] pathTracer:foam:coordinates = [
+        (1, 0, 0, 0),
+        (0, 1, 0, 0),
+        (0, 0, 1, 0)
+    ]
+
+    token outputs:surface.connect = </BeerFoam/PreviewSurface.outputs:surface>
+
+    def Shader "PreviewSurface"
+    {
+        uniform token info:id = "UsdPreviewSurface"
+        color3f inputs:diffuseColor = (0.93, 0.91, 0.82)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:opacityThreshold = 0.01
+        float inputs:roughness = 0.65
+        token outputs:surface
+    }
+}

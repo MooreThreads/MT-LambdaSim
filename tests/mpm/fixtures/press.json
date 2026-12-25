@@ -1,0 +1,22 @@
+{
+  "asset": "press.usda",
+  "static_mesh": "/Press/Base",
+  "moving_body": "/Press/Platen",
+  "moving_mesh": "/Press/Platen/Contact",
+  "particle_source": "/Press/Block",
+  "initial_state": {
+    "spacing_m": 0.002, "reference_volume_m3": 8e-9, "density_kg_m3": 1000,
+    "velocity_m_s": [0, 0, 0], "affine_s_inv": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "elastic_F": [1, 0, 0, 0, 1, 0, 0, 0, 1], "logJp": 0, "material_slot": 0
+  },
+  "material": {"model_kind": 1, "mu_pa": 1000, "lambda_pa": 2000, "wave_speed_bound_m_s": 8},
+  "grid": {"origin_m": [-0.032, -0.032, -0.016], "cells": [16, 16, 16], "spacing_m": 0.004, "max_blocks_per_group": 64},
+  "gravity_m_s2": [0, 0, -9.81],
+  "coupling_interval_s": 5e-5,
+  "max_substep_dt_s": 2.5e-5,
+  "boundary": {"mode": "sticky", "friction": 0, "thickness_m": 0, "sdf_voxel_m": 0.001},
+  "prescribed_motion": {
+    "intervals": 200, "world_body_origin_velocity_m_s": [0, 0, -0.2], "world_angular_velocity_rad_s": [0, 4, 0],
+    "probe_mesh_local_m": [0, 0, -0.003]
+  }
+}

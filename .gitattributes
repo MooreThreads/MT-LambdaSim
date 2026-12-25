@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+*.py text
+*.sh text
+*.usda text
+
+*.usdc binary
+*.gif binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.hdr binary
+*.exr binary
+*.mp4 binary
+*.so binary
+*.whl binary

@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.vscode/
+.idea/
+*.egg-info/
+assets/local_test/
+data_dumps/
+outputs/
+/tmp/
+uv.lock
+assets/lambda-assetdock/
